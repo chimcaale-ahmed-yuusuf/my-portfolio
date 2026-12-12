@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuusuf | My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    background: #111b30;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+}
+
+.logo span, .home span, .heading span {
+    color: #00bfff;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #00bfff;
+}
+
+.theme-btn, .menu-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.home {
+    min-height: 90vh;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 550px;
+}
+
+.welcome {
+    color: #00bfff;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.home h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.home h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    color: #b8c2d1;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #00bfff;
+    color: #08111f;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.image-box {
+    width: 300px;
+    height: 350px;
+    border: 3px solid #00bfff;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00bfff;
+    background: #111b30;
+}
+
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2;
+    color: #b8c2d1;
+}
+
+.skill-list {
+    max-width: 600px;
+    margin: auto;
+}
+
+.skill {
+    display: flex;
+    justify-content: space-between;
+    background: #17243b;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 4px solid #00bfff;
+    border-radius: 5px;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #17243b;
+    padding: 20px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-image {
+    height: 150px;
+    background: #243b5b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00bfff;
+    margin-bottom: 20px;
+    border-radius: 7px;
+}
+
+.project-card p {
+    color: #b8c2d1;
+    margin-top: 10px;
+}
+
+form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 15px;
+    border: 1px solid #34445e;
+    background: #17243b;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 150px;
+}
+
+footer {
+    background: #111b30;
+    padding: 25px;
+    text-align: center;
+    color: #b8c2d1;
+}
+
+body.light-mode {
+    background: #f3f6fb;
+    color: #17243b;
+}
+
+body.light-mode header,
+body.light-mode footer {
+    background: #dce6f2;
+}
+
+body.light-mode .nav-links a,
+body.light-mode .theme-btn {
+    color: #17243b;
+}
+
+body.light-mode .project-card,
+body.light-mode .skill,
+body.light-mode .image-box {
+    background: #e0eaf5;
+    color: #17243b;
+}
+
+body.light-mode .about p,
+body.light-mode .home-content p {
+    color: #42536b;
+}
+
+@media(max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home h1 {
+        font-size: 40px;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .image-box {
+        width: 250px;
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <h2 class="logo">MyPortfolio<span>.</span></h2>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button id="themeBtn" class="theme-btn">🌙</button>
+    <button id="menuBtn" class="menu-btn">☰</button>
+</nav>
+</header>
+
+<section class="home" id="home">
+<div class="home-content">
+    <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+    <h1>Hi, I'm <span>Yuusuf</span></h1>
+    <h2>Professional Graphic Designer</h2>
+    <p>
+        I create creative designs and modern digital
+        experiences that make brands stand out.
+    </p>
+    <a href="#projects" class="btn">View My Work</a>
+</div>
+
+<div class="home-image">
+    <div class="image-box">YOUR PHOTO</div>
+</div>
+</section>
+
+<section class="about section" id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+    <p>
+        I am a passionate graphic designer who loves
+        creating professional posters, logos and branding.
+        My goal is to turn ideas into beautiful designs.
+    </p>
+</section>
+
+<section class="skills section" id="skills">
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skill-list">
+        <div class="skill">HTML <span>90%</span></div>
+        <div class="skill">CSS <span>85%</span></div>
+        <div class="skill">JavaScript <span>75%</span></div>
+        <div class="skill">Graphic Design <span>95%</span></div>
+    </div>
+</section>
+
+<section class="projects section" id="projects">
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="project-container">
+        <div class="project-card">
+            <div class="project-image">PROJECT 01</div>
+            <h3>Poster Design</h3>
+            <p>Creative advertising poster design.</p>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">PROJECT 02</div>
+            <h3>Brand Identity</h3>
+            <p>Modern logo and brand identity.</p>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">PROJECT 03</div>
+            <h3>Web Design</h3>
+            <p>Clean and professional website design.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact section" id="contact">
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <p id="formMessage"></p>
+</section>
+
+<footer>
+    <p>© 2026 Yuusuf | All Rights Reserved.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const themeBtn = document.getElementById("themeBtn");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+    });
+});
+
+themeBtn.addEventListener("click", function() {
+    document.body.classList.toggle("light-mode");
+
+    themeBtn.textContent =
+        document.body.classList.contains("light-mode")
+        ? "☀️" : "🌙";
+});
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    formMessage.textContent =
+        "Thank you! Your message has been received.";
+
+    formMessage.style.color = "#00bfff";
+
+    contactForm.reset();
+});
+</script>
+
+</body>
+</html>
