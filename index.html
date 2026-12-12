@@ -5,16 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yuusuf | My Portfolio</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
+    font-family: 'Poppins', Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', Arial, sans-serif;
     background: #0b1120;
     color: white;
 }
@@ -35,6 +40,7 @@ header {
 
 .logo {
     font-size: 27px;
+    font-weight: 700;
 }
 
 .logo span, .home span, .heading span {
@@ -50,6 +56,8 @@ header {
 .nav-links a {
     color: white;
     text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .nav-links a:hover {
@@ -85,16 +93,20 @@ header {
     color: #00bfff;
     letter-spacing: 3px;
     margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .home h1 {
     font-size: 55px;
     margin-bottom: 15px;
+    line-height: 1.15;
 }
 
 .home h2 {
     font-size: 27px;
     margin-bottom: 20px;
+    font-weight: 600;
 }
 
 .home-content p {
@@ -111,7 +123,7 @@ header {
     border: none;
     border-radius: 6px;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -120,11 +132,20 @@ header {
     height: 350px;
     border: 3px solid #00bfff;
     border-radius: 20px;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
     color: #00bfff;
     background: #111b30;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
 }
 
 .section {
@@ -135,6 +156,7 @@ header {
 .heading {
     font-size: 38px;
     margin-bottom: 35px;
+    font-weight: 700;
 }
 
 .about p {
@@ -157,6 +179,7 @@ header {
     margin: 15px 0;
     border-left: 4px solid #00bfff;
     border-radius: 5px;
+    font-weight: 500;
 }
 
 .project-container {
@@ -185,6 +208,7 @@ header {
     color: #00bfff;
     margin-bottom: 20px;
     border-radius: 7px;
+    font-weight: 600;
 }
 
 .project-card p {
@@ -316,7 +340,9 @@ body.light-mode .home-content p {
 </div>
 
 <div class="home-image">
-    <div class="image-box">YOUR PHOTO</div>
+    <div class="image-box">
+        <img src="30960.jpg" alt="Yuusuf - Graphic Designer" class="profile-img">
+    </div>
 </div>
 </section>
 
