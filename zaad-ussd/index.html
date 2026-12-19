@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<title>Zaad USSD - iPhone</title>
+<meta name="claude:search" content="Zaad USSD simulator inside an iPhone mockup. Dial *222# on the phone keypad, enter a PIN, then use menus to check balance, send money, top up or pick Telesom 5G bundles. Dark phone UI with handwriting font.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<style>
+:root{--page:#dfe3ea;--orange:#e0a060;--err:#ff7b72;--card:#26272b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16181d}}
+:root[data-theme="dark"]{--page:#16181d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);display:grid;place-items:center;font-family:"Patrick Hand","Segoe Print","Comic Sans MS",system-ui,sans-serif;padding:12px}
+.phone{position:relative;height:min(94vh,800px);aspect-ratio:9/19;max-width:96vw;background:#000;border-radius:54px;padding:11px;
+box-shadow:0 0 0 3px #3a3b40,0 0 0 6px #111,0 30px 60px rgba(0,0,0,.35)}
+.phone::before,.phone::after{content:"";position:absolute;left:-8px;width:4px;background:#3a3b40;border-radius:3px 0 0 3px}
+.phone::before{top:17%;height:5%}
+.phone::after{top:25%;height:9%}
+.screen{position:relative;height:100%;background:#000;border-radius:44px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:26px;background:#000;border:1px solid #1b1b1d;border-radius:20px;z-index:5}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0;font-size:1rem;font-family:system-ui,sans-serif;font-weight:600;height:46px}
+.bat{display:inline-block;width:24px;height:11px;border:1.5px solid #888;border-radius:3px;position:relative}
+.bat i{position:absolute;inset:1px;width:75%;background:#fff;border-radius:1px}
+.top{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+#num{text-align:center;font-size:2rem;min-height:44px;letter-spacing:1px;margin-bottom:6px;word-break:break-all;padding:0 20px}
+#note{text-align:center;color:var(--err);font-size:.9rem;min-height:20px;margin-bottom:6px}
+.dialog{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-55%);background:var(--card);border-radius:26px;padding:22px 20px 4px;display:none;z-index:3}
+.dialog.on{display:block}
+#txt{white-space:pre-line;line-height:1.45;font-size:1.05rem;max-height:40vh;overflow:auto}
+#txt .err{color:var(--err);display:block}
+#inp{width:100%;margin:14px 0 4px;padding:6px 2px;background:none;border:0;border-bottom:2px solid #fff;color:#fff;font:inherit;font-size:1.2rem;outline:none;caret-color:#4f8cff}
+#inp:focus-visible{border-bottom-color:#4f8cff}
+.btns{display:grid;grid-template-columns:1fr 1fr}
+.btns button{background:none;border:0;color:#fff;font:inherit;font-size:1.15rem;padding:14px;cursor:pointer}
+.btns button+button{border-left:1px solid #666}
+.btns button:focus-visible{outline:2px solid #4f8cff;outline-offset:-2px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 0;padding:6px 22px 4px}
+.key{background:none;border:0;color:#fff;font:inherit;font-size:1.9rem;line-height:1;padding:6px 0 4px;cursor:pointer;border-radius:14px}
+.key small{display:block;font-size:.62rem;color:#999;letter-spacing:1px;height:12px}
+.key:active{background:#222}
+.key:focus-visible{outline:2px solid var(--orange)}
+.act{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:2px 22px 6px;justify-items:center}
+#call{grid-column:2;width:64px;height:64px;border-radius:50%;border:0;background:var(--orange);cursor:pointer;display:grid;place-items:center}
+#call svg{width:28px;height:28px;fill:#fff}
+#del{grid-column:3;background:none;border:0;color:#aaa;font-size:1.5rem;cursor:pointer;padding:10px}
+.home{height:5px;width:36%;background:#fff;border-radius:3px;margin:6px auto 8px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+  <div class="island"></div>
+  <div class="status"><span>08:59</span><span>4G &nbsp;<span class="bat"><i></i></span></span></div>
+
+  <div class="top">
+    <div class="dialog" id="dlg" role="dialog" aria-live="polite">
+      <div id="txt"></div>
+      <input id="inp" autocomplete="off" inputmode="none" aria-label="Geli doorashada">
+      <div class="btns"><button id="cancel">Cancel</button><button id="send">Send</button></div>
+    </div>
+    <div id="note"></div>
+    <div id="num" aria-label="Lambarka"></div>
+  </div>
+
+  <div class="pad" id="pad"></div>
+  <div class="act">
+    <button id="call" aria-label="Wac"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.55 3.5a1 1 0 0 1-.25 1z"/></svg></button>
+    <button id="del" aria-label="Tirtir">&#9003;</button>
+  </div>
+  <div class="home"></div>
+</div></div>
+
+<script>
+// ===== Xogta =====
+const CODE = "*222#";   // koodhka Zaad
+const PIN = "1234";     // PIN tijaabo
+let balance = 25.50;
+let state = "dial", tries = 0, tmp = {};
+let dialed = "";
+
+const menus = {
+  main: "-- Ku soo dhawoow Telesom 5G --\n1. Ku shubo\n2. Ugu shub qof kale\n3. Hubi haraaga\n4. Xidhmooyinka\n00. EXIT",
+  bundle: "Fadlan Dooro Xidhmada\n0. KEYNAAN $0.5\n1. FURSADA MAANTA-$1\n2. UNLIMITED\n3. XIDHMO FURAN\n4. XIDHMO CASRI AH\n00. Back",
+  sub: "Fadlan dooro bundle ka\n0. Ku Hadal\n1. Xidhmo aan xad lahayn\n2. Maalinle\n3. Todobaadle\n4. Bille Furan\n5. Bille Xadidan\n6. Xidhmo Gaar ah\n7. Wadaajiye\n00. Back"
+};
+const prices = {"0":0.5,"1":1,"2":5,"3":0,"4":3};
+
+const $ = id => document.getElementById(id);
+const dlg = $("dlg"), txt = $("txt"), inp = $("inp"), num = $("num"), note = $("note");
+
+// ===== Keypad =====
+const keys = [["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
+keys.forEach(([k, s]) => {
+  const b = document.createElement("button");
+  b.className = "key"; b.innerHTML = k + "<small>" + s + "</small>";
+  b.onclick = () => press(k);
+  $("pad").appendChild(b);
+});
+function press(k){
+  if(state === "dial"){ dialed += k; num.textContent = dialed; note.textContent = ""; }
+  else if(state !== "done"){ inp.value += k; }
+}
+$("del").onclick = () => {
+  if(state === "dial"){ dialed = dialed.slice(0, -1); num.textContent = dialed; }
+  else inp.value = inp.value.slice(0, -1);
+};
+
+// ===== Wicitaanka =====
+$("call").onclick = () => {
+  if(state !== "dial") return;
+  if(dialed === CODE){ open(); }
+  else note.textContent = "Connection problem or invalid MMI code.";
+};
+function open(){
+  state = "pin"; tries = 0;
+  dlg.classList.add("on");
+  num.textContent = ""; note.textContent = "";
+  screen("<-ZAAD SERVICES->\nFadlan Geli PIN-kaaga (Enter Your PIN)", true);
+  $("send").textContent = "Send";
+}
+function close(){
+  dlg.classList.remove("on");
+  state = "dial"; dialed = ""; num.textContent = "";
+}
+
+// ===== Muujinta =====
+function screen(text, secret = false, err = ""){
+  txt.textContent = "";
+  if(err){ const e = document.createElement("span"); e.className = "err"; e.textContent = err; txt.appendChild(e); }
+  txt.appendChild(document.createTextNode(text));
+  inp.type = secret ? "password" : "text";
+  inp.value = ""; inp.style.display = "";
+}
+function end(text){
+  state = "done";
+  screen(text); inp.style.display = "none";
+  $("send").textContent = "OK";
+}
+
+// ===== Maaraynta doorashada =====
+function handle(v){
+  v = v.trim();
+  switch(state){
+    case "pin":
+      if(v === PIN){ state = "main"; screen(menus.main); }
+      else{
+        tries++;
+        if(tries >= 3) return end("PIN-ka waa khalad. Akoonka waa la xiray.");
+        screen("Fadlan Geli PIN-kaaga", true, "PIN khalad ah (" + tries + "/3)");
+      }
+      break;
+    case "main":
+      if(v === "1"){ state = "topup"; screen("Geli lambarka aad ku shubayso:"); }
+      else if(v === "2"){ state = "sendNum"; screen("Geli lambarka qofka aad u dirayso:"); }
+      else if(v === "3"){ end("Haraagaaga waa $" + balance.toFixed(2)); }
+      else if(v === "4"){ state = "bundle"; screen(menus.bundle); }
+      else if(v === "00"){ end("Mahadsanid. Hawl wanaagsan!"); }
+      else screen(menus.main, false, "Doorasho khalad ah");
+      break;
+    case "topup":
+    case "sendNum":
+      if(!/^\d{7,10}$/.test(v)) screen(state === "topup" ? "Geli lambarka aad ku shubayso:" : "Geli lambarka qofka aad u dirayso:", false, "Lambar khalad ah");
+      else{ tmp.num = v; state = state === "topup" ? "topupAmt" : "sendAmt"; screen("Geli lacagta ($):"); }
+      break;
+    case "topupAmt":
+      pay(parseFloat(v), "Waxaad ku shubatay $" + parseFloat(v).toFixed(2) + " lambarka " + tmp.num);
+      break;
+    case "sendAmt":
+      pay(parseFloat(v), "Waxaad u dirtay $" + parseFloat(v).toFixed(2) + " lambarka " + tmp.num);
+      break;
+    case "bundle":
+      if(v === "00"){ state = "main"; screen(menus.main); }
+      else if(v in prices){ tmp.price = prices[v]; state = "sub"; screen(menus.sub); }
+      else screen(menus.bundle, false, "Doorasho khalad ah");
+      break;
+    case "sub":
+      if(v === "00"){ state = "bundle"; screen(menus.bundle); }
+      else if(/^[0-7]$/.test(v)) pay(tmp.price, "Xidhmada waa la furay. Mahadsanid!");
+      else screen(menus.sub, false, "Doorasho khalad ah");
+      break;
+  }
+}
+function pay(amount, okText){
+  if(isNaN(amount) || amount <= 0) return screen("Geli lacagta ($):", false, "Lacag khalad ah");
+  if(amount > balance) return end("Haraagaagu kuma filna. Haraagga: $" + balance.toFixed(2));
+  balance -= amount;
+  end(okText + "\nHaraaga cusub: $" + balance.toFixed(2));
+}
+
+// ===== Badhamada =====
+$("send").onclick = () => state === "done" ? close() : handle(inp.value);
+$("cancel").onclick = close;
+inp.addEventListener("keydown", e => { if(e.key === "Enter") $("send").click(); });
+</script>
+</body>
+</html>
